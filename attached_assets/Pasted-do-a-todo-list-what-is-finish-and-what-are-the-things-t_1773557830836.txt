@@ -1,0 +1,117 @@
+do a todo list what is finish and what are the things to add or functionalities to fix for all the accounts to work ready to deploy full stack "# ASTRAL - Full-Stack Service Booking & E-Commerce Platform
+
+## Project Overview
+ASTRAL is a modern, minimalist, end-to-end platform for service booking (technical services, computer repair, etc.) and e-commerce (digital and physical products). It features three distinct dashboards (Customer, Admin, Technician) and a "workspace-prototype" homepage.
+
+## Core Requirements
+- **Name**: ASTRAL
+- **Homepage Structure**: Copy the section arrangement of the current workspace [Home.tsx](file:///c:/Users/PC/Desktop/ASTRAL/frontend/src/features/public/pages/Home.tsx):
+  1. **HeroSection**: High-impact entry point with primary CTAs.
+  2. **HeroScrollDemo**: Stats and technician visual showcase using container scroll animations.
+  3. **PremiumTechServicesSection**: Grid/Swiper of featured service cards (e.g., Computer Repair, Laptop Services).
+  4. **WebsiteDevValuePropBlock**: 4-Pillar value proposition block for digital services.
+  5. **LatestPostsSection**: Grid of the 3 latest community/blog updates.
+  6. **AnimatedTestimonialsSection**: Dynamic, moving testimonial cards.
+- **Design Philosophy**: Minimalist, modern, proportional (not oversized), clear visibility, no dark mode. All sections must use `ScrollReveal` for smooth entry animations.
+- **Functionality**: Fully functional booking system, e-commerce for physical/digital goods, and role-based dashboards.
+- **Tech Stack**: 
+  - Frontend: React 19, Next.js 15, Tailwind CSS, Lucide Icons, Framer Motion.
+  - Backend: InsForge (Postgres + Edge Functions + @insforge/sdk).
+  - Deployment: Edge-ready (Cloudflare Workers/Pages or Vercel).
+
+## InsForge Backend Integration
+- **Database**: Use InsForge for database tables, RLS policies, and real-time features.
+- **SDK**: All frontend data fetching must use `@insforge/sdk`.
+- **Auth**: Use InsForge's built-in authentication for customers, technicians, and admins.
+- **Edge Functions**: Implement business logic (e.g., booking verification, e-commerce processing) using InsForge Edge Functions.
+- **Storage**: Use InsForge Storage for product images and payment proof uploads.
+
+## Centralized Authentication & Testing
+- **Unified & Stealth Login**: Use a single, centralized login page for all roles.
+  - **No Role Labels**: The login UI must NOT display role selectors (e.g., no "Login as Admin" or "Technician" tabs/labels). It should look like a standard, clean customer login.
+  - **Role-Based Routing**: The system must automatically and silently redirect users to their respective dashboards (Customer, Admin, or Technician) based on their assigned role in InsForge Auth after a successful login.
+- **Test Accounts & Seed Data**: Provide the following pre-configured accounts. **Crucially, the system must include seed data (mock history) for these accounts so they are "ready-to-test" immediately.**
+  - **Customer**: `customer@astral.test` / `password123`
+    - *Ready-to-test*: Must have 3+ existing bookings, 2+ past purchases, and an active chat history.
+  - **Admin**: `admin@astral.test` / `password123`
+    - *Ready-to-test*: Must see a populated dashboard with revenue graphs, user lists, and pending service requests.
+  - **Technician**: `tech@astral.test` / `password123`
+    - *Ready-to-test*: Must have 2 "My Jobs" assigned, 1 pending payment verification, and active chat threads with customers.
+
+## Dashboard Specifications (Complete Implementation)
+The AI must generate **all** pages and components for the three dashboards to ensure a fully functional end-to-end experience. **No placeholders or "TODO" comments are allowed.** Each feature must be fully wired to the InsForge backend or a robust mock system.
+
+### 1. Customer Dashboard
+- **Overview**: Real-time stats on active bookings, order history, and saved products.
+- **New Request**: "One-Tap" style booking flow. Minimize form fields (Title, Optional Description/Images). Auto-fill service details from URL parameters (`?service_id=...`).
+- **Marketplace & E-Commerce**:
+  - Full product catalog (Physical & Digital).
+  - Quick-add to cart and 2-click checkout flow.
+  - Order tracking for physical goods; instant download for digital goods.
+- **User Experience**: Focus on "Zero Friction". Users should be able to book a technician in under 15 seconds. High use of smart defaults and pre-filled data.
+- **Real-Time Chat**: Fully functional chat interface for communicating with assigned technicians or support.
+- **Settings**: Comprehensive profile management, address book, and notification preferences.
+
+### 2. Admin Dashboard
+- **Analytics & Reporting**: Interactive revenue charts, user growth metrics, and service performance stats.
+- **User & Role Management**: Complete CRUD for customers and technicians; ability to approve/suspend accounts.
+- **Catalog Management**: Full CRUD for services, products (physical/digital), and bundles.
+- **Request & Workflow Oversight**: Monitor all service requests, manually assign technicians, and override statuses.
+- **Content & Testimonial Management**: Manage blog posts, testimonials, and FAQs.
+
+### 3. Technician Dashboard
+- **Job Board (Queue)**: View and claim available service requests in real-time.
+- **My Jobs (Active Assignments)**: Manage current tasks, update work status, and upload completion/payment proofs.
+- **Earnings & Payouts**: Detailed earnings history, payout status, and performance ratings.
+- **Real-Time Chat**: Communication hub for active jobs to coordinate with customers.
+
+## Design System (Minimalist Modern)
+- **Palette**: Pure White (`#FFFFFF`), Ghost White (`#F8F9FA`), Slate Grey (`#64748B`), and Primary Blue (`#0066FF`).
+- **Typography**: Inter (Sans-serif) for UI, JetBrains Mono (Monospace) for accents/data.
+- **UI Patterns**:
+  - **Sidebar**: Fixed left sidebar with clean icons and clear labels.
+  - **Breadcrumbs**: Always visible at the top to indicate hierarchy.
+  - **Cards**: Minimal borders (`border-gray-100`), no heavy shadows.
+  - **Buttons**: Flat or subtle outlines, no gradients.
+  - **Spacing**: Generous white space, proportional sizing (not AI-generated "huge" elements).
+
+## Mobile Responsiveness (iOS & Android)
+- **Smartphone-First Strategy**: All UI must be designed and tested for mobile first.
+- **Safe Area Insets**: Explicit support for iOS "notch" and home indicator using `env(safe-area-inset-*)`.
+- **Touch Targets**: All interactive elements (buttons, links, inputs) must have a minimum hit area of 44x44px.
+- **Bottom Navigation**: Use a persistent bottom tab bar for primary dashboard actions on mobile screens.
+- **Gestures**: Support for swipe-to-dismiss or swipe actions where appropriate for a native-like feel.
+- **Form Optimization**: Use appropriate input types (e.g., `tel`, `email`, `number`) to trigger the correct mobile keyboard.
+- **Performance**: Optimize images and assets for fast loading over mobile networks (5G/4G).
+
+## E-Commerce Integration
+- **Physical Products**: Inventory tracking, shipping status, product variations.
+- **Digital Products**: Instant download after payment, license key generation.
+- **Payments**: GCash, Credit Card (Stripe), Bank Transfer, or Cash with proof/verification.
+
+## Payment & GCash Strategy (Zero-Fee Automated Verification)
+- **Manual Verification Flow**: To maintain a 100% free stack, implement a "Scan-to-Pay" + "Proof-of-Upload" system.
+- **Automated GCash Verification**:
+  - **OCR Parsing**: Implement client-side or Edge-based OCR (using `Tesseract.js` or free-tier `OCR.Space API`) to automatically read the "Reference No." and "Amount" from the uploaded receipt screenshot.
+  - **Instant Match**: The system should immediately compare the parsed amount with the `order_total`. If they match, flag the payment as "Pending Verification" with a green "Match Found" badge for the Admin/Technician.
+  - **Workflow**:
+    1. Customer selects GCash/Cash.
+    2. For GCash, display the Merchant QR Code and the exact `total_amount`.
+    3. Customer uploads the receipt screenshot via the dashboard.
+    4. InsForge Storage stores the proof; Edge Function performs OCR and alerts the Admin/Technician.
+    5. Admin/Technician verifies the reference number (assisted by OCR data) and marks the payment as "Verified".
+- **Benefits**: No transaction fees, no monthly gateway costs, instant funds availability, and reduced manual labor through AI-assisted verification.
+
+## Deployment Checklist
+1. Initialize project with `pnpm create next-app astral --typescript --tailwind --eslint`.
+2. Set up Prisma/Postgres database with role-based schemas.
+3. Implement Auth (NextAuth or custom JWT with Edge compatibility).
+4. Build shared UI components (Button, Input, Card, Modal) following the minimalist spec.
+5. Develop core modules: `auth`, `booking`, `shop`, `chat`, `admin`, `technician`.
+6. Configure CI/CD for automatic deployment to Cloudflare/Vercel.
+
+---
+
+## Final Execution Prompt (The Build Command)
+> "Build the ASTRAL platform exactly as described in this specification. Start by initializing the Next.js 15 project and setting up the InsForge backend schema. Proactively implement the 'Stealth' centralized authentication flow (no role labels/selectors) and the 'Workspace Prototype' homepage. Then, build all three dashboards (Customer, Admin, Technician) with full functionality—including the zero-friction booking flow, e-commerce marketplace, real-time chat, and the automated GCash OCR verification system. Ensure every page is 100% mobile-responsive for iOS/Android, follows the minimalist design system, and is pre-populated with the specified seed data for testing. Do not stop until the entire system is fully functional, verified with the test accounts, and ready for deployment."
+"

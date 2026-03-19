@@ -1,0 +1,163 @@
+CRITICAL REQUIREMENT
+
+All account dashboards and their internal pages must be fully functional, connected, and error-free. No page should be broken, empty, or partially implemented.
+
+SCOPE: ALL ACCOUNT TYPES
+
+Audit and complete dashboards for every role (if applicable):
+
+Admin Account
+
+User/Customer Account
+
+Staff/Service Provider Account
+
+MANDATORY DASHBOARD VALIDATION
+1. COMPLETE PAGE COVERAGE
+
+For each account dashboard, ensure all pages are working:
+
+Profile Page
+
+Settings Page
+
+Products / Services Management Page
+
+Orders / Transactions Page
+
+Notifications Page
+
+Reports / Analytics (if applicable)
+
+✔ No missing routes
+✔ No blank pages
+✔ No “Coming Soon” placeholders
+
+2. FUNCTIONAL OPERATIONS (CRUD)
+
+Every dashboard page must support real operations:
+
+Create – add products, services, or data
+
+Read – display correct and updated data
+
+Update – edit user or system data
+
+Delete – remove entries safely
+
+✔ All actions must reflect instantly or after refresh
+✔ No broken buttons or non-responsive UI
+
+3. FRONTEND ↔ BACKEND CONNECTION
+
+Every dashboard action must be connected to a working API
+
+No fake/static data unless clearly defined fallback
+
+Validate:
+
+API endpoints exist and respond correctly
+
+Proper data binding and state updates
+
+4. ERROR HANDLING (DASHBOARD-SPECIFIC)
+
+Show clear messages for:
+
+Failed data load
+
+Invalid inputs
+
+Unauthorized access
+
+Prevent:
+
+Blank screens
+
+Silent failures
+
+5. ACCESS CONTROL & SECURITY
+
+Ensure role-based access:
+
+Users cannot access admin pages
+
+Unauthorized routes are blocked
+
+Validate authentication on every dashboard page
+
+6. NAVIGATION & ROUTING
+
+Sidebar / menu links must:
+
+Route correctly
+
+Highlight active pages
+
+No dead links or misroutes
+
+7. DATA INTEGRITY
+
+Dashboard must display:
+
+Correct user-specific data
+
+Updated records after actions
+
+No undefined/null crashes
+
+8. PERFORMANCE & UX
+
+Fast loading of dashboard pages
+
+Use:
+
+Loading indicators
+
+Empty state messages
+
+Ensure responsive layout
+
+END-TO-END DASHBOARD TEST (STRICT)
+
+For each account type:
+
+Login
+
+Navigate through ALL dashboard pages
+
+Perform CRUD operations
+
+Refresh and verify persistence
+
+Logout and re-login
+
+Confirm data consistency
+
+✔ Every step must succeed without errors
+
+FINAL ACCEPTANCE CRITERIA
+
+✅ All dashboard pages accessible
+
+✅ All features fully functional
+
+✅ CRUD operations working
+
+✅ APIs connected and stable
+
+✅ No UI/UX issues
+
+✅ Proper role-based access enforced
+
+✅ No errors in console or backend logs
+
+💡 Key Upgrade in This Version
+
+Forces 100% dashboard completeness
+
+Eliminates fake or static implementations
+
+Ensures real backend connectivity
+
+Adds strict validation of every page and action

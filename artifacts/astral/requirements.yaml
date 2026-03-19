@@ -1,0 +1,23 @@
+packages:
+  "framer-motion": "Scroll-triggered animations for public landing page sections"
+  "recharts": "Data visualization for admin dashboard analytics"
+  "date-fns": "Formatting dates for bookings and orders"
+  "lucide-react": "Clean modern icons matching the professional tech aesthetic"
+  "clsx": "Utility for conditional Tailwind class merging"
+  "tailwind-merge": "Utility for resolving Tailwind class conflicts"
+
+images:
+  - path: "artifacts/astral/public/images/hero-bg.png"
+    description: "Clean minimalist pure white background with subtle abstract geometric floating 3D tech elements in very light grey and soft primary blue lighting"
+    aspect_ratio: "16:9"
+  - path: "artifacts/astral/public/images/logo-mark.png"
+    description: "Minimalist corporate tech logo mark, abstract letter A made of overlapping blue gradients, transparent background"
+    aspect_ratio: "1:1"
+  - path: "artifacts/astral/public/images/auth-bg.png"
+    description: "Soft modern abstract gradient mesh in ghost white and very pale blue, professional corporate feel"
+    aspect_ratio: "3:4"
+
+notes:
+  - Token is stored in localStorage as 'astral_token'
+  - The customFetch implementation in the workspace should attach this token to all requests
+  - Simulated image uploads use URL strings to fit the current schema

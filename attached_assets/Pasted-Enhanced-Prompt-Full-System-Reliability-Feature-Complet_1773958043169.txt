@@ -1,0 +1,136 @@
+Enhanced Prompt (Full-System Reliability & Feature Completion)
+Objective:
+
+Fix the application error in Replit and ensure the entire system is fully functional, production-ready, and reliable end-to-end.
+
+Core Requirements:
+
+Full Feature Completion
+
+Ensure all features are fully implemented and operational, including:
+
+Products (listing, details, search, filtering)
+
+Services (display, booking/request flow if applicable)
+
+User authentication (register, login, logout)
+
+Account dashboard (profile, activity, transactions)
+
+No placeholders, broken links, or incomplete UI/UX flows.
+
+End-to-End Functionality
+
+Validate complete user journey:
+
+Homepage → Product/Service browsing → Login/Register → Dashboard → Transactions/actions
+
+Ensure zero dead routes or failed API calls.
+
+Error Handling (Critical)
+
+Implement robust error handling across:
+
+Frontend (user-friendly messages, fallback UI)
+
+Backend (try-catch, proper HTTP status codes)
+
+API responses (clear error structures)
+
+Handle cases such as:
+
+Server downtime
+
+Invalid inputs
+
+Network failures
+
+Empty data states
+
+System Reliability & Stability
+
+Ensure:
+
+App is always running and listening on the correct port (0.0.0.0:$PORT)
+
+No crashes during runtime
+
+Proper logging for debugging
+
+Graceful failure handling
+
+Proactive / Initiative Behavior
+
+The system must:
+
+Automatically detect and handle failures where possible
+
+Provide helpful feedback instead of breaking
+
+Use defaults or fallbacks when data is missing
+
+Prevent user errors through validation
+
+Backend Integrity
+
+All API endpoints must:
+
+Return correct and consistent data
+
+Be tested and reachable
+
+Be connected to a working database
+
+No undefined/null-breaking responses
+
+Frontend Quality
+
+Ensure:
+
+Clean UI rendering (no blank screens)
+
+Responsive design
+
+Proper loading states (spinners/skeletons)
+
+Clear navigation
+
+Deployment Fix (Replit Error Resolution)
+
+Resolve:
+
+“Hmm... We couldn't reach this app…”
+
+Verify:
+
+Correct port exposure
+
+Server startup command
+
+Deployment configuration
+
+Public accessibility
+
+Final Validation Checklist
+
+Confirm:
+
+✅ All features working
+
+✅ No console or server errors
+
+✅ All routes accessible
+
+✅ Full user flow successful
+
+✅ Stable deployment (no downtime)
+
+Expected Output:
+
+List of identified issues
+
+Root causes
+
+Exact fixes (code/configuration)
+
+Confirmation that the system is 100% functional end-to-end

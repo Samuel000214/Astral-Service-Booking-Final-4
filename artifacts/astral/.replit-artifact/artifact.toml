@@ -1,0 +1,32 @@
+kind = "web"
+previewPath = "/"
+title = "ASTRAL"
+version = "1.0.0"
+id = "artifacts/astral"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+localPort = 3000
+name = "web"
+paths = ["/"]
+
+[services.development]
+run = "pnpm --filter @workspace/astral run dev"
+
+[services.env]
+PORT = "3000"
+BASE_PATH = "/"
+API_URL = "http://localhost:8080"
+
+[services.production]
+build = ["pnpm", "--filter", "@workspace/astral", "run", "build"]
+publicDir = "artifacts/astral/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"

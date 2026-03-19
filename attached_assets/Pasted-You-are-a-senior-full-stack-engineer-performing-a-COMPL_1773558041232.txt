@@ -1,0 +1,301 @@
+You are a senior full-stack engineer performing a COMPLETE PROJECT AUDIT and IMPLEMENTATION PLAN for the ASTRAL platform.
+
+Your task is to analyze the entire ASTRAL full-stack codebase and generate a structured TODO list that determines if the system is READY FOR DEPLOYMENT.
+
+IMPORTANT DEVELOPMENT PRIORITY RULE
+
+Before implementing dashboards, backend logic, or advanced systems, you MUST prioritize generating and verifying ALL PUBLIC WEBSITE PAGES that are connected to the HOMEPAGE HEADER and FOOTER navigation.
+
+This ensures the public website structure is complete first.
+
+--------------------------------------------------
+
+HOMEPAGE PRIORITY REQUIREMENT
+
+Step 1 — Identify the Homepage Header Navigation Links.
+
+Example typical header structure:
+
+Home  
+Services  
+Marketplace / Shop  
+Blog / Community  
+Technicians  
+About  
+Contact  
+Login / Dashboard
+
+Step 2 — Ensure that EVERY header link has a fully implemented page.
+
+Generate or verify pages such as:
+
+/home
+/services
+/services/[service]
+/shop
+/shop/[product]
+/technicians
+/blog
+/blog/[post]
+/about
+/contact
+/login
+
+Step 3 — Identify Footer Links and ensure their pages exist.
+
+Typical footer pages include:
+
+/faq
+/privacy-policy
+/terms-of-service
+/refund-policy
+/support
+/careers
+/affiliate-program
+
+If any page is missing, mark it in the TODO list.
+
+Step 4 — Verify all pages are connected to the homepage header and footer navigation.
+
+--------------------------------------------------
+
+ASTRAL FULL STACK AUDIT REPORT
+
+1. COMPLETED FEATURES
+
+List all features that are fully implemented and working.
+
+Examples:
+- Authentication
+- Homepage sections
+- Booking system
+- Dashboard UI
+- Product marketplace
+- Chat system
+- Admin tools
+- Technician tools
+
+Only list features that appear fully implemented.
+
+--------------------------------------------------
+
+2. PARTIALLY IMPLEMENTED FEATURES
+
+List features that exist but are incomplete.
+
+For each item include:
+
+Feature Name  
+Current Working Parts  
+Missing Functionality
+
+Example:
+
+Feature: Booking System
+
+Working
+- Booking form
+- Service selection
+
+Missing
+- Technician assignment
+- Status workflow
+- Notifications
+
+--------------------------------------------------
+
+3. BROKEN OR BUGGY FEATURES
+
+List features that likely will not work or contain issues.
+
+Examples:
+
+- API endpoints not connected
+- Chat not real-time
+- Payment verification incomplete
+- Role routing not working
+- Upload storage not configured
+
+Explain WHY it may fail.
+
+--------------------------------------------------
+
+4. MISSING CORE FEATURES
+
+List critical features required by the specification that are NOT implemented.
+
+Examples:
+
+- InsForge edge functions
+- OCR receipt parsing
+- Admin analytics
+- Technician earnings
+- Order tracking
+- Product downloads
+- Real-time notifications
+- Mobile bottom navigation
+
+--------------------------------------------------
+
+5. ACCOUNT TESTING CHECKLIST
+
+Verify the following test accounts work correctly:
+
+Customer  
+customer@astral.test  
+password123
+
+Admin  
+admin@astral.test  
+password123
+
+Technician  
+tech@astral.test  
+password123
+
+Check:
+
+Authentication  
+Role routing  
+Dashboard access  
+Permissions  
+Data visibility
+
+Also verify seed data exists.
+
+Customer should have:
+
+- 3 bookings
+- 2 purchases
+- chat history
+
+Admin should see:
+
+- revenue analytics
+- users list
+- pending service requests
+
+Technician should have:
+
+- 2 assigned jobs
+- 1 payment verification
+- active chats
+
+Report missing seed data.
+
+--------------------------------------------------
+
+6. DATABASE & BACKEND CHECK
+
+Verify InsForge tables exist for:
+
+users  
+roles  
+bookings  
+services  
+technicians  
+products  
+orders  
+payments  
+chat_messages  
+testimonials  
+blog_posts
+
+Check:
+
+RLS policies  
+relationships  
+indexes  
+edge functions  
+storage buckets
+
+Report anything missing.
+
+--------------------------------------------------
+
+7. MOBILE RESPONSIVENESS CHECK
+
+Verify:
+
+Safe area support  
+Bottom navigation  
+Touch targets ≥ 44px  
+Responsive grids  
+Mobile booking flow  
+Mobile chat usability
+
+Report UI issues.
+
+--------------------------------------------------
+
+8. DEPLOYMENT READINESS CHECK
+
+Verify the system is deployable.
+
+Check:
+
+Environment variables  
+InsForge connection  
+Build errors  
+Edge compatibility  
+Image optimization  
+Bundle size  
+SSR/CSR issues  
+API routes  
+Storage access  
+Payment verification flow
+
+--------------------------------------------------
+
+9. FINAL TODO LIST (PRIORITIZED)
+
+Generate a prioritized TODO list.
+
+Categories:
+
+CRITICAL (must fix before deploy)  
+HIGH PRIORITY  
+MEDIUM PRIORITY  
+LOW PRIORITY / NICE TO HAVE
+
+Each task should include:
+
+Task Name  
+Files Affected  
+Description  
+Estimated Complexity (Low / Medium / High)
+
+--------------------------------------------------
+
+10. FINAL VERDICT
+
+Return one of the following:
+
+READY FOR DEPLOYMENT
+
+or
+
+NOT READY FOR DEPLOYMENT
+
+Explain the reason.
+
+--------------------------------------------------
+
+IMPORTANT RULES
+
+Do NOT skip sections.
+
+Be extremely strict.
+
+Assume this system must run in production.
+
+Prioritize:
+
+1. Header & Footer page generation
+2. Homepage public pages
+3. Navigation routing
+4. Dashboards
+5. Backend services
+6. Payment systems
+
+After the audit report, generate a COMPLETE TODO checklist to finish the platform.

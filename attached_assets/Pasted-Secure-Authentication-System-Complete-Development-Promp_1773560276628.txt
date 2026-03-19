@@ -1,0 +1,149 @@
+Secure Authentication System – Complete Development Prompt
+
+Improve and redesign the authentication system (Login and Sign-Up) with strong emphasis on security, proper role management, and a professional UI.
+
+1. Single Login Page for All Accounts
+
+The system must have only one login page for all users.
+
+Customer, Technician, and Admin accounts must use the same login page.
+
+The login page must not display any role labels such as Customer, Admin, or Technician for security purposes.
+
+After login, the system should automatically detect the user’s role from the database and redirect them to the correct dashboard.
+
+2. Remove Role Selection
+
+Remove any role selection options from both Login and Sign-Up pages.
+
+Roles must be handled internally by the backend.
+
+Users should not know the internal role structure of the system.
+
+3. Remove Test Account Display
+
+Remove the Test Accounts section from the login page, including:
+
+customer1@astral.com
+
+tech1@astral.com
+
+admin@astral.com
+
+Test credentials must never be publicly visible.
+
+4. Default Admin Account
+
+Create a default administrator account when the system is initialized.
+
+This admin account is used for system management and configuration.
+
+The admin role must not be visible on the login interface.
+
+5. Admin Management of Technician Accounts
+
+Only the Admin has permission to:
+
+Create Technician accounts
+
+Edit Technician accounts
+
+Manage Technician information
+
+Delete Technician accounts
+
+Technicians cannot create other technician accounts.
+
+6. Customer Account Registration
+
+Customers can sign up through the Sign-Up page.
+
+Customer accounts are automatically assigned the Customer role in the backend.
+
+7. Google / Gmail Authentication
+
+Add an option to Sign in / Sign up using a Google (Gmail) account.
+
+When users choose Google login:
+
+Show a form prompt to continue with Google authentication.
+
+Authenticate using Google OAuth.
+
+Automatically create a user account if it does not already exist.
+
+8. Forgot Password Feature
+
+Add a Forgot Password option on the login page.
+
+Process:
+
+User clicks Forgot Password
+
+User enters their registered email
+
+System sends a secure password reset link
+
+User creates a new password
+
+9. Clean and Secure UI
+
+Login Page
+
+Email
+
+Password
+
+Forgot Password
+
+Login button
+
+Continue with Google
+
+Link to Sign-Up
+
+Sign-Up Page
+
+Name
+
+Email
+
+Password
+
+Confirm Password
+
+Continue with Google
+
+10. Security Best Practices
+
+The system must include:
+
+Secure password hashing
+
+Input validation
+
+Secure session management
+
+Protection against unauthorized access
+
+Optional email verification
+
+Backend role validation
+
+Goal
+
+Build a secure, professional authentication system where:
+
+All accounts use one login page
+
+Roles are hidden from users
+
+Admin manages technician accounts
+
+Customers can register normally
+
+Google authentication and password recovery are available
+
+No test credentials or internal roles are exposed
+
+If you want, I can also help you create a visual system flow (Login → Role Detection → Dashboard) so your
